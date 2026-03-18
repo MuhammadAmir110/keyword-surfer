@@ -27,22 +27,27 @@ DataForSEO's official Ranked Keywords endpoint is designed to return the keyword
 - `index.html` = UI shell
 - `styles.css` = visual design and responsive layout
 - `app.js` = browser logic, rendering, CSV export
-- `api/keywords.js` = serverless endpoint for provider lookup and fallback extraction
+- `api/keywords.mjs` = serverless endpoint for provider lookup and fallback extraction
+- `api/health.mjs` = simple deployment test endpoint
 - `.env.example` = required environment variable names
 
 ## Deploy on Vercel
 
 1. Import this folder into Vercel.
-2. Add these environment variables:
+2. Do not set an Output Directory in project settings.
+3. Make sure the `api` folder is included in the deployment.
+4. After deploy, open `/api/health` on your Vercel domain. It should return JSON.
+5. Add these environment variables if you want live ranking data:
    - `DATAFORSEO_LOGIN`
    - `DATAFORSEO_PASSWORD`
-3. Deploy.
-4. Open the site and submit any domain or page URL.
+6. Redeploy after adding env vars.
+7. Open the site and submit any domain or page URL.
 
 Do not open `index.html` directly with a double-click. The UI calls `/api/keywords`, so it needs to run on a host that serves the serverless endpoint.
+This project no longer needs a `vercel.json` file for the basic deployment path.
 
 ## Local notes
 
-- This workspace did not include Node or Python, so the project was built as plain static files plus a serverless API entry.
+- This workspace did not include Node or Python, so the project was built as plain static files plus Vercel-style serverless API entries.
 - The UI caps requests at `1000` rows per lookup because DataForSEO documents `1000` as the maximum `limit` per request on this endpoint.
 - If you want true "all keywords" pagination beyond 1000 rows, the backend can be extended with multiple offset requests, but that will increase provider cost.
