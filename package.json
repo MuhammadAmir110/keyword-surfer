@@ -1,0 +1,9 @@
+{
+  "name": "serp-lantern",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Website ranking keyword finder with serverless SEO provider lookup and on-page fallback.",
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SERP Lantern | Website Ranking Keyword Finder</title>
+    <meta
+      name="description"
+      content="Paste any website URL to reveal live ranking keywords when SEO API credentials are connected, or on-page keyword signals as a fallback."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div class="page-glow page-glow-one" aria-hidden="true"></div>
+    <div class="page-glow page-glow-two" aria-hidden="true"></div>
+
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#">
+          <span class="brand-mark">SL</span>
+          <span class="brand-name">SERP Lantern</span>
+        </a>
+        <p class="topbar-copy">Instant website keyword discovery for domains and pages</p>
+      </header>
+
+      <main class="layout">
+        <section class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Website Ranking Keyword Finder</p>
+            <h1>Drop in any URL and surface the keywords it is visible for.</h1>
+            <p class="lede">
+              This tool can return live ranking keywords through a secure SEO API on the server.
+              If credentials are not configured, it falls back to on-page keyword extraction so
+              the tool still stays useful.
+            </p>
+
+            <form id="keyword-form" class="tool-card">
+              <label class="field field-wide">
+                <span>Website or page URL</span>
+                <input
+                  id="url-input"
+                  name="url"
+                  type="url"
+                  placeholder="https://example.com"
+                  required
+                />
+              </label>
+
+              <div class="field-row">
+                <label class="field">
+                  <span>Location</span>
+                  <input id="location-input" name="location" type="text" value="Pakistan" />
+                </label>
+
+                <label class="field">
+                  <span>Language</span>
+                  <input id="language-input" name="language" type="text" value="English" />
+                </label>
+
+                <label class="field">
+                  <span>Result cap</span>
+                  <input
+                    id="limit-input"
+                    name="limit"
+                    type="number"
+                    value="100"
+                    min="10"
+                    max="1000"
+                    step="10"
+                  />
+                </label>
+              </div>
+
+              <div class="tool-actions">
+                <button id="submit-button" type="submit">Find Keywords</button>
+                <p class="microcopy">
+                  True ranking data needs server-side <code>DATAFORSEO_LOGIN</code> and
+                  <code>DATAFORSEO_PASSWORD</code>.
+                </p>
+              </div>
+            </form>
+
+            <div id="status-banner" class="status-banner is-hidden" role="status"></div>
+          </div>
+
+          <aside class="hero-aside">
+            <article class="spotlight-card">
+              <p class="spotlight-label">Current lookup mode</p>
+              <div class="spotlight-value" id="hero-source">Waiting</div>
+              <p class="spotlight-copy">
+                Live ranking mode uses an SEO database. Fallback mode uses the page itself.
+              </p>
+            </article>
+
+            <div class="mini-metrics">
+              <article class="mini-card">
+                <p class="mini-label">Keywords loaded</p>
+                <p class="mini-value" id="hero-count">0</p>
+              </article>
+
+              <article class="mini-card">
+                <p class="mini-label">Primary signal</p>
+                <p class="mini-value" id="hero-primary">n/a</p>
+              </article>
+
+              <article class="mini-card">
+                <p class="mini-label">Scope</p>
+                <p class="mini-value" id="hero-scope">-</p>
+              </article>
+            </div>
+          </aside>
+        </section>
+
+        <section class="results-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Results</p>
+              <h2>Keyword inventory</h2>
+              <p id="results-caption" class="panel-copy">
+                Run a lookup to fill the results table and summary cards.
+              </p>
+            </div>
+
+            <div class="panel-tools">
+              <label class="field compact-field">
+                <span>Filter rows</span>
+                <input
+                  id="table-filter"
+                  type="text"
+                  placeholder="Search keyword or page"
+                  disabled
+                />
+              </label>
+              <button id="export-button" type="button" class="ghost-button" disabled>
+                Export CSV
+              </button>
+            </div>
+          </div>
+
+          <div id="summary-grid" class="summary-grid"></div>
+          <div id="note-list" class="note-list"></div>
+
+          <section id="signals-panel" class="signals-panel is-hidden" aria-live="polite">
+            <div class="signals-head">
+              <h3>On-page signals used</h3>
+              <p class="panel-copy">Shown only when the fallback mode analyses the target page.</p>
+            </div>
+            <div class="signals-grid">
+              <article class="signal-card">
+                <p class="signal-label">Page title</p>
+                <p id="signal-title" class="signal-copy">-</p>
+              </article>
+              <article class="signal-card">
+                <p class="signal-label">Meta description</p>
+                <p id="signal-description" class="signal-copy">-</p>
+              </article>
+              <article class="signal-card">
+                <p class="signal-label">Headings</p>
+                <p id="signal-headings" class="signal-copy">-</p>
+              </article>
+              <article class="signal-card">
+                <p class="signal-label">Meta keywords</p>
+                <p id="signal-meta-keywords" class="signal-copy">-</p>
+              </article>
+            </div>
+          </section>
+
+          <div class="table-shell">
+            <table class="results-table">
+              <thead>
+                <tr>
+                  <th>Keyword</th>
+                  <th id="metric-header">Position</th>
+                  <th>Search volume</th>
+                  <th id="intent-header">Intent</th>
+                  <th id="difficulty-header">Difficulty</th>
+                  <th id="page-header">Ranking page</th>
+                </tr>
+              </thead>
+              <tbody id="results-body">
+                <tr>
+                  <td colspan="6" class="empty-row">No lookup has been run yet.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="details-grid" id="setup">
+          <article class="detail-card">
+            <p class="eyebrow">How it works</p>
+            <h3>Two lookup paths, one interface</h3>
+            <ol class="detail-list">
+              <li>The frontend sends the URL, location, language, and result cap to the server.</li>
+              <li>If DataForSEO credentials exist, the server fetches live ranking keywords securely.</li>
+              <li>If not, the server extracts keyword ideas from the target page itself instead.</li>
+            </ol>
+          </article>
+
+          <article class="detail-card">
+            <p class="eyebrow">Reality check</p>
+            <h3>Ranking keywords are not directly visible on a random website.</h3>
+            <p class="detail-copy">
+              True ranking keyword data comes from a search database or provider such as DataForSEO,
+              Ahrefs, or Semrush. The fallback mode is helpful, but it is not a replacement for a
+              live SERP index.
+            </p>
+          </article>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
